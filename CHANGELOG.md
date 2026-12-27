@@ -4,7 +4,30 @@ All notable changes to **LLM Skill Factory** are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/) and the project adheres
 to [Semantic Versioning](https://semver.org/).
 
-## [0.4.0] — Unreleased
+## [Unreleased]
+
+### Fixed
+- `scripts/demo.py` puts the repo root on `sys.path`, so `make demo` and the
+  `tests/test_demo.py` subprocess tests work without an editable install. This was
+  failing CI on Python 3.10 / 3.11 / 3.12 (5 tests).
+- `make typecheck` is clean again: `dataclasses.fields()` replaces the
+  `__dataclass_fields__` + `type: ignore` pattern, and `zip_skill()` / the eval CLI
+  handle a missing skill version explicitly instead of raising a type error.
+- The Docker image now ships `evals/`, so the eval CLI works inside the container.
+- Stale `app_url` / `APP_URL` default and the `INSTALL.md` clone URL pointed at
+  `0xBingBong69/LLM-Skill-Factory-Tool`; both now point at `Mine-FNL/LLM-Skill-Factory-Tool`.
+- The curated OpenRouter fallback list no longer offers retired model ids
+  (`google/gemini-2.5-pro` → `google/gemini-2.5-pro-preview`, `x-ai/grok-2` → `x-ai/grok-4.7`).
+- The offline demo banner reports the real package version (was hard-coded `v0.3.0`).
+
+### Docs
+- README audited end-to-end: every command, link, badge and claim verified or corrected
+  (no hosted demo, verified SKILL.md history, corrected sibling-repo versions, an eval
+  quickstart that actually runs, star CTA, landing page).
+- Added `docs/index.html` (GitHub Pages landing page) and `docs/.nojekyll`.
+- `site/`, `ECOSYSTEM.md` and `SHOWCASE.md` corrected to the real rule counts and versions.
+
+## [0.4.0] — 2026-09-17
 
 **Headline: close the dev loop.**
 

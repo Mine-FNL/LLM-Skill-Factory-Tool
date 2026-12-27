@@ -53,7 +53,7 @@ lower, try `python3 --version`. Still no luck? Install it:
 **Option A — with Git (recommended):**
 
 ```bash
-git clone https://github.com/0xBingBong69/LLM-Skill-Factory-Tool.git
+git clone https://github.com/Mine-FNL/LLM-Skill-Factory-Tool.git
 cd LLM-Skill-Factory-Tool
 ```
 

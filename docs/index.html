@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LLM Skill Factory — author, measure, and run SKILL.md files</title>
+<meta name="description" content="A local studio (Streamlit UI + CLI) for SKILL.md files: generate them, validate them, version them as plain files, and measure whether they make the model better — base vs. base+skill with a bootstrap 95% CI.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3;
+    --muted: #9aa7b4; --accent: #7C5CFC; --accent2: #3B82F6; --good: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  a { color: #a5b4fc; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 44px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.5px; }
+  .pitch { font-size: 19px; color: var(--muted); max-width: 70ch; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel);
+  }
+  .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+  .btn:hover { filter: brightness(1.1); }
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px; overflow-x: auto; font-size: 14px; margin: 0;
+  }
+  .note {
+    background: #1f2937; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 14px 16px; color: var(--muted); font-size: 14px;
+  }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .fact { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+  .star { color: #fbbf24; }
+  footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>🏭 LLM Skill Factory</h1>
+    <p class="pitch">
+      Author, measure, and run <code>SKILL.md</code> files — with an eval harness, not vibes.
+      A local studio (Streamlit UI + CLI) that generates skills, validates them, versions them as
+      plain files, and measures whether they actually help: base model vs. base + skill on a
+      held-out prompt set, with a bootstrap 95% confidence interval.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool"><span class="star">★</span> Star this repo</a>
+      <a class="btn" href="#quickstart">Quick start</a>
+      <a class="btn" href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool">Source &amp; README</a>
+    </div>
+    <div class="facts">
+      <span class="fact">v0.4.0</span>
+      <span class="fact">MIT</span>
+      <span class="fact">Python 3.10+</span>
+      <span class="fact">166 tests</span>
+      <span class="fact">~79% coverage</span>
+      <span class="fact">Streamlit UI + CLI</span>
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Author</h3>
+        <p>A multi-stage pipeline (spec → outline → draft → refine → validate → save) with a meta-skill that encodes authoring rules for the model.</p>
+      </div>
+      <div class="card">
+        <h3>Validate &amp; version</h3>
+        <p>Best-practice linting plus a filesystem-first library: every skill is <code>skills/&lt;slug&gt;/v&lt;n&gt;/SKILL.md</code> + <code>metadata.json</code>. Git-friendly, inspectable.</p>
+      </div>
+      <div class="card">
+        <h3>Measure</h3>
+        <p>The eval harness runs each prompt twice — base model and base + skill — scores both with an LLM judge, and reports lift with a bootstrap 95% CI.</p>
+      </div>
+      <div class="card">
+        <h3>Run</h3>
+        <p><code>python -m skill_factory run &lt;slug&gt; --prompt "…"</code> loads a saved skill and calls a real model, closing the author → measure → run loop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>Quick start</h2>
+<pre><code>git clone https://github.com/Mine-FNL/LLM-Skill-Factory-Tool.git
+cd LLM-Skill-Factory-Tool
+python -m venv .venv &amp;&amp; source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+streamlit run app.py     # authoring UI → http://localhost:8501
+make demo                # offline eval proof, no API key, ~10 seconds</code></pre>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">
+      Then in the UI: <strong>Config</strong> → pick a provider (OpenRouter, MiniMax, Kimi/Moonshot, or any
+      OpenAI-compatible endpoint) and paste a key → <strong>New Skill</strong>.
+      New to Python? Follow the gentler <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool/blob/main/INSTALL.md">step-by-step install guide</a>.
+    </p>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap">
+    <h2>How the measurement works</h2>
+    <ul>
+      <li><strong>Two arms per prompt.</strong> The base model answers without the skill; the same model answers with the skill body as its system prompt.</li>
+      <li><strong>LLM-as-judge</strong> scores each answer against the prompt's <code>expected_traits</code> on a strict 3-point scale.</li>
+      <li><strong>Bootstrap 95% CI</strong> on the lift, so a small prompt set cannot masquerade as a big win.</li>
+      <li><strong>Judge self-calibration controls</strong> — prompts with a known expected score. If the judge mis-scores them, the run warns you before you trust the lift.</li>
+    </ul>
+    <p class="note">
+      <strong>Honest status:</strong> no skill in this repo has a published measured lift yet — the
+      "Skills that have been measured" table in the README is empty, and every number shown in the
+      docs and demos is labelled synthetic or illustrative. Publishing a real measurement is the
+      most valuable contribution to the project.
+    </p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Demo</h2>
+    <p>There is <strong>no hosted deployment</strong> — no backend, no SaaS, no live URL. Everything runs on your machine:</p>
+    <ul>
+      <li><code>make demo</code> — the full eval pipeline end-to-end on scripted data, no API key required.</li>
+      <li><a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool/blob/main/site/index.html"><code>site/index.html</code></a> — a browser playground for the companion linter
+        <a href="https://github.com/Mine-FNL/skillmd-lint">skillmd-lint</a>. Open it locally: no build, no network, no tracking.</li>
+    </ul>
+    <p class="note">
+      This page is the GitHub Pages source for the project. To publish it, enable
+      <em>Settings → Pages → Deploy from a branch → <code>main</code> / <code>/docs</code></em> in the repository.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool">LLM Skill Factory</a> · MIT licensed ·
+      <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool/blob/main/README.md">README</a> ·
+      <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool/blob/main/CONTRIBUTING.md">Contributing</a> ·
+      <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool/issues">Issues</a>
+    </p>
+    <p>If this tool saves you time, <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool">star the repo</a> — it is how an early project gets found.</p>
+  </div>
+</footer>
+
+</body>
+</html>

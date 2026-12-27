@@ -28,8 +28,10 @@ def zip_skill(
                     json.dumps(meta.to_dict(), indent=2, ensure_ascii=False),
                 )
         else:
-            v = version or store.latest_version(slug)
-            content, meta = store.load(slug, v)
+            latest = version or store.latest_version(slug)
+            if latest is None:
+                raise FileNotFoundError(f"No versions for skill '{slug}'")
+            content, meta = store.load(slug, latest)
             # Flat layout: ready to drop into a skills/<slug>/ folder.
             zf.writestr(f"{slug}/{SKILL_FILENAME}", content)
             zf.writestr(

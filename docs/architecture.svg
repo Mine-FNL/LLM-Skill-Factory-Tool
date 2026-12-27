@@ -114,5 +114,5 @@
 
   <!-- Footer badge -->
   <rect x="220" y="438" width="320" height="14" rx="3" fill="#21262d" opacity="0.6"/>
-  <text x="380" y="448" text-anchor="middle" class="sub">the only SKILL.md studio that proves your skill makes the model better</text>
+  <text x="380" y="448" text-anchor="middle" class="sub">measures lift over the base model — bootstrap 95% CI</text>
 </svg>

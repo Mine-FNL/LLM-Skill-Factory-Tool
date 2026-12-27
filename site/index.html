@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>skillmd-lint playground — lint SKILL.md in your browser</title>
-<meta name="description" content="Browser playground for Mine-FNL/skillmd-lint v1.1. Mirror of the same 22 rules (E001–E010 errors, W001–W013 warnings). Offline, no build step, no tracking.">
+<meta name="description" content="Browser playground for Mine-FNL/skillmd-lint v1.1. Mirror of its 23 rules (E001–E010 errors, W001–W013 warnings). Offline, no build step, no tracking. Upstream skillmd-lint is now v1.4.0 with 33 rules.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,9 +17,10 @@
     </div>
     <h1>skillmd-lint <span class="hero-thin">playground</span></h1>
     <p class="hero-sub">
-      Paste a <code>SKILL.md</code> &rarr; get the same 22 lint findings the
+      Paste a <code>SKILL.md</code> &rarr; get the lint findings the
       <a href="https://github.com/Mine-FNL/skillmd-lint" rel="noopener" target="_blank">skillmd-lint</a>
-      CLI emits. Runs entirely in your browser. No build, no API, no tracking.
+      CLI emits for its v1.1 rule set (23 rules; E001 and W007 are file/folder-mode only
+      and never fire here). Runs entirely in your browser. No build, no API, no tracking.
     </p>
   </div>
 </header>
@@ -68,8 +69,8 @@
 
   </section>
 
-  <section class="rules-card" aria-label="All 22 mirrored rules">
-    <h2>22 rules mirrored from <code>skillmd_lint/rules.py</code> <span class="muted">(v1.1.0)</span></h2>
+  <section class="rules-card" aria-label="All 23 mirrored rules">
+    <h2>23 rules mirrored from <code>skillmd_lint/rules.py</code> <span class="muted">(v1.1)</span></h2>
     <div class="rules-grid">
       <div class="rule-col">
         <h3 class="col-errors">Errors <span class="col-count">10</span></h3>
@@ -111,6 +112,8 @@
       documented but never emitted here. Schema validation lives in
       <a href="https://github.com/Mine-FNL/skillmd-lint/blob/main/skillmd_frontmatter.schema.json" rel="noopener" target="_blank"><code>skillmd_frontmatter.schema.json</code></a>
       and is enabled via the Python CLI with <code>--schema</code>.
+      This page mirrors skillmd-lint <strong>v1.1</strong>; upstream is now
+      <strong>v1.4.0 with 33 rules</strong>, so treat this as a snapshot.
     </p>
   </section>
 
@@ -121,7 +124,7 @@
     <p>
       <b>skillmd-lint playground</b> &mdash; a single-page mirror of
       <a href="https://github.com/Mine-FNL/skillmd-lint" rel="noopener" target="_blank">Mine-FNL/skillmd-lint</a>
-      (<a href="https://pypi.org/project/skillmd-lint/" rel="noopener" target="_blank">PyPI</a>).
+      (install from git &mdash; not published on PyPI).
       Ship your SKILL.md with
       <a href="https://github.com/Mine-FNL/LLM-Skill-Factory-Tool" rel="noopener" target="_blank">LLM-Skill-Factory-Tool</a>.
     </p>

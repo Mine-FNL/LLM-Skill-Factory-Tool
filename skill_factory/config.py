@@ -47,7 +47,7 @@ class Settings:
     supports_model_listing: bool = True
     sends_app_headers: bool = False
     app_title: str = "LLM Skill Factory"
-    app_url: str = "https://github.com/0xBingBong69/LLM-Skill-Factory-Tool"
+    app_url: str = "https://github.com/Mine-FNL/LLM-Skill-Factory-Tool"
     skills_dir: Path = PROJECT_ROOT / "skills"
 
     @property
@@ -110,7 +110,7 @@ def get_settings(overrides: dict | None = None) -> Settings:
             overrides.get("app_url", ""),
             os.environ.get("APP_URL", ""),
             os.environ.get("OPENROUTER_APP_URL", ""),
-            "https://github.com/0xBingBong69/LLM-Skill-Factory-Tool",
+            "https://github.com/Mine-FNL/LLM-Skill-Factory-Tool",
         ),
         skills_dir=skills_dir,
     )

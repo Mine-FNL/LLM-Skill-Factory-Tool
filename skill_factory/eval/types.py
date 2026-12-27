@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import time
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
 
@@ -215,7 +215,7 @@ class EvalReport:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> EvalReport:
-        known = set(cls.__dataclass_fields__)  # type: ignore[attr-defined]
+        known = {f.name for f in fields(cls)}
         kwargs = {k: v for k, v in data.items() if k in known and k != "prompt_results"}
         results = [PromptResult(**r) for r in data.get("prompt_results", [])]
         kwargs["prompt_results"] = results

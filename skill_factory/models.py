@@ -8,7 +8,7 @@ coupling. Nothing here is domain-specific.
 from __future__ import annotations
 
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
 # ---------------------------------------------------------------------------
@@ -48,7 +48,7 @@ class SkillSpec:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SkillSpec:
-        known = set(cls.__dataclass_fields__)  # type: ignore[attr-defined]
+        known = {f.name for f in fields(cls)}
         return cls(**{k: v for k, v in data.items() if k in known})
 
 
@@ -71,7 +71,7 @@ class TestResult:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> TestResult:
-        known = set(cls.__dataclass_fields__)  # type: ignore[attr-defined]
+        known = {f.name for f in fields(cls)}
         return cls(**{k: v for k, v in data.items() if k in known})
 
 
@@ -111,7 +111,7 @@ class SkillMeta:
     def from_dict(cls, data: dict[str, Any]) -> SkillMeta:
         data = dict(data)
         raw_results = data.pop("test_results", []) or []
-        known = set(cls.__dataclass_fields__)  # type: ignore[attr-defined]
+        known = {f.name for f in fields(cls)}
         meta = cls(**{k: v for k, v in data.items() if k in known})
         meta.test_results = [TestResult.from_dict(r) for r in raw_results]
         # ``lift_ci_pp`` is a tuple — coerce from list if it round-tripped through JSON.

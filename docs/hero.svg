@@ -50,7 +50,7 @@
 
   <!-- Right-side big lift badge -->
   <g transform="translate(610, 195)">
-    <text x="0" y="0" class="lift-label">EVAL HARNESS OUTPUT</text>
+    <text x="0" y="0" class="lift-label">EXAMPLE OUTPUT (ILLUSTRATIVE)</text>
     <text x="0" y="32" class="lift-text">lift = +42.9pp</text>
     <text x="0" y="56" class="sub" style="font-size:13px;">95% CI [+15, +70] • n=7</text>
   </g>

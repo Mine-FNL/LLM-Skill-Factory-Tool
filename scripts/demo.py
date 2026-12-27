@@ -25,12 +25,19 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from skill_factory.eval import EvalSet, run_eval
-from skill_factory.eval.loader import DEFAULT_EVALS_DIR, load_eval_set
-from skill_factory.llm_client import LLMClient
-from skill_factory.skill_store import SkillStore
-
+# Make the repo root importable when this file is run as a script
+# (`python scripts/demo.py` / `make demo`) without an editable install —
+# otherwise sys.path[0] is scripts/ and `import skill_factory` fails.
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from skill_factory import __version__  # noqa: E402
+from skill_factory.eval import EvalSet, run_eval  # noqa: E402
+from skill_factory.eval.loader import DEFAULT_EVALS_DIR, load_eval_set  # noqa: E402
+from skill_factory.llm_client import LLMClient  # noqa: E402
+from skill_factory.skill_store import SkillStore  # noqa: E402
+
 DEFAULT_SKILL = REPO_ROOT / "examples" / "showcase-qnb-specialist"
 DEFAULT_EVAL_SET = "demo"
 
@@ -174,7 +181,7 @@ class ScriptedClient:
 
 
 def _print_human_summary(report: Any, skill_slug: str) -> None:
-    print("\u2705 Skill Factory v0.3.0 \u2014 OFFLINE DEMO (synthetic numbers)")
+    print(f"\u2705 Skill Factory v{__version__} \u2014 OFFLINE DEMO (synthetic numbers)")
     print()
     print(f"  skill      : {skill_slug}")
     print(f"  eval set   : {report.eval_set_name} (n={report.n_prompts})")
