@@ -68,5 +68,8 @@ jobs:
           context: .
           push: false
           tags: skill-factory:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # No GHA cache: on the self-hosted runner the ghac uploader cannot
+          # reach results-receiver.actions.githubusercontent.com (DNS fails),
+          # which made this job fail at the finalize step.  Build locally.
+          cache-from: type=local,src=/tmp/.buildx-cache
+          cache-to: type=local,dest=/tmp/.buildx-cache-new,mode=max
