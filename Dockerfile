@@ -55,6 +55,7 @@ COPY --chown=sf:sf .streamlit ./.streamlit
 COPY --chown=sf:sf .env.example ./
 COPY --chown=sf:sf presets ./presets
 COPY --chown=sf:sf examples ./examples
+COPY --chown=sf:sf evals ./evals
 
 # Generated skills live here by default; make the directory writable for the
 # non-root user so SKILLS_DIR=/app/skills works out of the box.

@@ -12,13 +12,13 @@ Every saved skill should pass lint before it ships. Install the
 and add this to your CI:
 
 ```bash
-pip install skillmd-lint
+pip install git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0
 skillmd-lint --strict --schema skills/
 ```
 
-**v1.1.0**: 22 rules (9 errors, 13 warnings), pure-Python JSON Schema
-validation (`--schema`), zero runtime deps beyond PyYAML. Cross-platform
-verified on Linux, macOS, and Windows.
+**v1.4.0**: 33 rules, pure-Python JSON Schema validation (`--schema`),
+zero runtime deps beyond PyYAML. Not published on PyPI — install from git.
+Cross-platform verified on Linux, macOS, and Windows.
 
 ### Companion: skillmd-lint-action
 
@@ -33,16 +33,16 @@ For CI in GitHub Actions, use the official
     strict: "true"
 ```
 
-7 inputs (`path`, `strict`, `fail-on-warnings`, `version`, `python-version`,
-`extra-args`, `index-url`) + 2 outputs (`errors`, `warnings`). Surfaces
-findings as inline PR annotations.
+6 inputs (`path`, `strict`, `fail-on-warnings`, `version`, `extra-args`,
+`index-url`) + 2 outputs (`errors`, `warnings`). Surfaces findings as inline
+PR annotations. Latest tag: v1.0.1.
 
-### Try it online
+### Browser playground
 
-A faithful browser-side port of the rule engine is at
-[`site/index.html`](site/index.html) — open it locally or visit the
-GitHub Pages deployment. The same 22 rules from v1.1.0 are reimplemented
-in JavaScript (ES5, no build step, no external deps).
+A faithful browser-side port of the v1.1 rule engine is at
+[`site/index.html`](site/index.html) — open it locally; there is no hosted
+deployment. 23 rules are reimplemented in JavaScript (ES5, no build step, no
+external deps). Upstream skillmd-lint is now v1.4.0 with 33 rules.
 
 ## 0. The full author → measure → run loop
 
@@ -63,7 +63,7 @@ python -m skill_factory run <slug> --prompt "..." --model anthropic/claude-sonne
 ## 1. `make demo` — offline end-to-end proof, 10 seconds, no key
 
 ```text
-✅ Skill Factory v0.3.0 — OFFLINE DEMO (synthetic numbers)
+✅ Skill Factory v0.4.0 — OFFLINE DEMO (synthetic numbers)
 
   skill      : showcase-qnb-specialist
   eval set   : demo (n=2)
@@ -89,7 +89,7 @@ python -m skill_factory run <slug> --prompt "..." --model anthropic/claude-sonne
   Run `python -m skill_factory eval <your-skill> --save` for a real measurement.
 ```
 
-## 2. `python -m skill_factory eval backend-api-engineer --save` — real run
+## 2. `python -m skill_factory eval backend-api-engineer --save` — the real path (illustrative output)
 
 ```text
 ▶ evaluating 'backend-api-engineer' v1 on 'backend-api-engineer' (7 prompts)…
@@ -106,6 +106,15 @@ python -m skill_factory run <slug> --prompt "..." --model anthropic/claude-sonne
 
 The `--save` flag persists the report to `skills/backend-api-engineer/v1/metadata.json`
 under `eval_results` and the top-level `lift_pp` / `lift_ci_pp` snapshot.
+
+The numbers above are **illustrative**, not measured — no skill in this repo has a
+published lift yet. The command needs the skill to exist in `skills/` first:
+
+```bash
+mkdir -p skills/backend-api-engineer/v1
+cp examples/backend-api-engineer/SKILL.md skills/backend-api-engineer/v1/
+python -m skill_factory eval backend-api-engineer --save
+```
 
 ## 3. `make measured` — auto-render the README table
 

@@ -182,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     skill_version = args.version or store.latest_version(args.slug)
+    if skill_version is None:
+        print(f"❌ skill '{args.slug}' has no saved versions.", file=sys.stderr)
+        return 2
     skill_md = store.load_content(args.slug, skill_version)
 
     print(

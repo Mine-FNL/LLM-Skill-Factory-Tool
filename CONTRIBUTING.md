@@ -44,8 +44,7 @@ test(safety): cover reserved-slug detection
 ```
 
 Commit messages describe **what is IN the commit**, not what is planned next.
-A merge commit's body must match the diff. (See `AGENTS.md` for the same rule
-applied at the agent level.)
+A merge commit's body must match the diff.
 
 ## Pull requests
 

@@ -12,7 +12,7 @@ Pick the layer that matches your problem.
 │                              and offline eval                        │   │
 ├──────────────────────────────────────────────────────────────────────┤
 │ Validation                                                          │   │
-│   skillmd-lint           ← Python CLI: 22 rules + JSON Schema        │   │
+│   skillmd-lint           ← Python CLI: 33 rules + JSON Schema        │   │
 │   skillmd-lint-action    ← Official GitHub Action                    │   │
 │   skillmd-lint-vscode    ← VS Code extension (inline diagnostics)    │   │
 ├──────────────────────────────────────────────────────────────────────┤
@@ -30,8 +30,8 @@ Pick the layer that matches your problem.
 | Repo | One-liner |
 |------|-----------|
 | **[LLM-Skill-Factory-Tool](https://github.com/Mine-FNL/LLM-Skill-Factory-Tool)** | Author, evaluate, and run SKILL.md files end-to-end. Streamlit UI + CLI. Includes `make demo` for a 10-second offline proof. |
-| **[skillmd-lint](https://github.com/Mine-FNL/skillmd-lint)** | Pure-Python linter for SKILL.md files. 22 rules (10 errors, 13 warnings) + a published JSON Schema. No API key, no network at runtime. |
-| **[skillmd-lint-action](https://github.com/Mine-FNL/skillmd-lint-action)** | Official GitHub Action wrapping `skillmd-lint`. 7 inputs, 2 outputs, GitHub Actions annotations on each finding. |
+| **[skillmd-lint](https://github.com/Mine-FNL/skillmd-lint)** | Pure-Python linter for SKILL.md files. 33 rules at v1.4.0 + a published JSON Schema. No API key, no network at runtime. |
+| **[skillmd-lint-action](https://github.com/Mine-FNL/skillmd-lint-action)** | Official GitHub Action wrapping `skillmd-lint`. 6 inputs, 2 outputs, GitHub Actions annotations on each finding. |
 | **[skillmd-lint-vscode](https://github.com/Mine-FNL/skillmd-lint-vscode)** | VS Code extension with live diagnostics + safe auto-fixes (XML strip, frontmatter-typo renames). v0.1.0. |
 | **[agentskills.io](https://agentskills.io)** | The open SKILL.md format spec. Not ours; we conform to it. |
 
@@ -56,15 +56,19 @@ Every repo cross-links the others:
 - `LLM-Skill-Factory-Tool/SHOWCASE.md` mentions `skillmd-lint` and the
   browser playground.
 
-## Status (Sep 2026)
+## Status (Dec 2026)
+
+Versions below are the latest published tags/releases; the rule and input counts come from
+each project's own README or release notes. Test/coverage figures are only listed where we
+measured them ourselves.
 
 | Layer | Version | Tests | Coverage | Notes |
 |-------|---------|-------|----------|-------|
-| skillmd-lint | 1.1.1 | 100 | 91% | Pure-Python, cross-platform, JSON Schema |
-| skillmd-lint-action | 1.0.0 | 3 fixtures + CI build matrix | n/a | Docker-based, 7 inputs, 2 outputs |
-| LLM-Skill-Factory-Tool | 0.4.0 | 166 | 79% | Streamlit + CLI, eval harness |
-| Browser playground | (matches skillmd-lint) | 15 parity tests | n/a | Same 22 rules in JS, no build |
-| skillmd-lint-vscode | 0.1.0 | 23 | n/a | TypeScript + esbuild, Mocha tests, vsce-packaged |
+| skillmd-lint | 1.4.0 | 324 (per its README) | 100% (per its README) | 33 rules; pure-Python, cross-platform, JSON Schema |
+| skillmd-lint-action | 1.0.1 | n/a | n/a | Docker-based, 6 inputs, 2 outputs |
+| LLM-Skill-Factory-Tool | 0.4.0 | 166 | ~79% | Streamlit + CLI, eval harness |
+| Browser playground | mirrors skillmd-lint v1.1 | n/a | n/a | 23 rules in JS, no build; lags upstream v1.4.0 |
+| skillmd-lint-vscode | 0.1.0 | n/a | n/a | VS Code extension, live diagnostics |
 
 ## What we don't ship
 
