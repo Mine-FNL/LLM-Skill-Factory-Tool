@@ -1099,7 +1099,9 @@ def test_configure_logging_env_level_overrides_and_ignores_unknown(monkeypatch):
     assert root.level == logging.INFO
 
 
-def test_configure_logging_plain_output_goes_to_stream():
+def test_configure_logging_plain_output_goes_to_stream(monkeypatch):
+    # CI exports SKILL_FACTORY_LOG_FORMAT=json; this test asserts the plain default.
+    monkeypatch.delenv("SKILL_FACTORY_LOG_FORMAT", raising=False)
     stream = io.StringIO()
     configure_logging("INFO", stream=stream, force=True)
 
