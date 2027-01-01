@@ -14,6 +14,7 @@ held-out prompt set, with a bootstrap 95% confidence interval.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![v0.4.0](https://img.shields.io/badge/version-0.4.0-blueviolet.svg)](CHANGELOG.md)
+[![Docs](https://img.shields.io/badge/docs-site-blue)](https://mine-fnl.github.io/LLM-Skill-Factory-Tool/)
 
 <p align="center">
   <img src="docs/hero.svg" width="900" alt="LLM Skill Factory: author → measure → run. The lift figure shown is an illustrative example, not a measured result.">
