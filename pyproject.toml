@@ -156,7 +156,7 @@ check_untyped_defs = false
 # Coverage
 # ---------------------------------------------------------------------------
 [tool.coverage.run]
-source = ["skill_factory"]
+source = ["skill_factory", "ui", "app", "scripts"]
 omit = ["skill_factory/__main__.py", "skill_factory/healthcheck.py"]
 
 [tool.coverage.report]
@@ -167,4 +167,4 @@ exclude_lines = [
 ]
 show_missing = true
 skip_covered = false
-fail_under = 60
+fail_under = 98

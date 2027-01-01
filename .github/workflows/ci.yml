@@ -50,7 +50,7 @@ jobs:
           # Force the logger into JSON mode in CI so a stray print() is obvious.
           SKILL_FACTORY_LOG_FORMAT: "json"
         run: |
-          .ci-venv/bin/pytest --cov --cov-report=xml --cov-report=term
+          .ci-venv/bin/pytest --cov --cov-report=xml --cov-report=term --cov-fail-under=98
 
   docker:
     name: Docker image build
