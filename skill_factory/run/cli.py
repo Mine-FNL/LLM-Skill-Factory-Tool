@@ -122,12 +122,13 @@ def main(argv: list[str] | None = None) -> int:
         if result.skill_description and not args.quiet:
             print(f"  {result.skill_description}")
         if args.show_system:
+            from ..frontmatter import split_frontmatter
             from ..skill_store import SkillStore as _Store  # noqa: F401
 
             content = store.load_content(result.skill_slug, result.skill_version)
-            _fm, body = (
-                content.split("---\n", 2)[1:3] if content.startswith("---\n") else ("", content)
-            )
+            # split_frontmatter tolerates an unclosed block; the manual split used to
+            # raise ValueError when the document opened with "---" but never closed it.
+            _fm, body = split_frontmatter(content)
             print()
             print("  --- system prompt (skill body) ---")
             print(body.strip())
