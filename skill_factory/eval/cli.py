@@ -18,6 +18,8 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+import yaml
+
 from ..config import get_settings
 from ..llm_client import LLMError, client_from_settings
 from ..logging_setup import configure_logging
@@ -154,6 +156,20 @@ def main(argv: list[str] | None = None) -> int:
         eval_set = load_eval_set(eval_set_name)
     except FileNotFoundError as exc:
         print(f"❌ {exc}", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print(f"❌ Eval set '{eval_set_name}' must be UTF-8.", file=sys.stderr)
+        return 2
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+        print(f"❌ Invalid YAML in eval set '{eval_set_name}'{location}.", file=sys.stderr)
+        return 2
+    except KeyError as exc:
+        print(f"❌ Eval set '{eval_set_name}' is missing required field {exc}.", file=sys.stderr)
+        return 2
+    except (TypeError, ValueError, OverflowError) as exc:
+        print(f"❌ Invalid eval set '{eval_set_name}': {exc}", file=sys.stderr)
         return 2
 
     if args.dry_run:
