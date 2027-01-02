@@ -253,6 +253,48 @@ def test_unknown_eval_set_name_exits_2(tmp_path: Path, capsys: pytest.CaptureFix
     )
 
 
+@pytest.mark.parametrize(
+    ("content", "reason"),
+    [
+        (b"name: [unterminated", "YAML"),
+        (b"\xff", "UTF-8"),
+        (b"- demo", "mapping"),
+        (b"", "name"),
+        (b"prompts: []", "name"),
+        (b"name: demo\nprompts: [{prompt: hello}]", "id"),
+        (b"name: demo\nprompts: hello", "string"),
+        (b"name: demo\nversion: one", "int"),
+        (b"name: demo\ncontrols: [{id: one, prompt: hello}]", "expected_score"),
+        (b"name: demo\npass_threshold: high", "float"),
+        (b"name: demo\njudge: {temperature: 0}", "temperature"),
+    ],
+)
+def test_invalid_eval_set_exits_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], content: bytes, reason: str
+) -> None:
+    skills = tmp_path / "skills"
+    _save_skill(skills, "demo")
+    (tmp_path / "broken.yaml").write_bytes(content)
+    rc = eval_cli.main(
+        [
+            "demo",
+            "--eval-set",
+            "broken",
+            "--evals-dir",
+            str(tmp_path),
+            "--skills-dir",
+            str(skills),
+            "--dry-run",
+        ]
+    )
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "broken" in captured.err
+    assert reason in captured.err
+    assert "Traceback" not in captured.err
+
+
 def test_client_build_failure_exits_2(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
